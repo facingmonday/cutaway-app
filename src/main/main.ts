@@ -59,6 +59,10 @@ import {
 const isDev = !app.isPackaged;
 const allowedVideoPaths = new Set<string>();
 
+function getAppIconPath() {
+  return path.join(app.getAppPath(), 'src/assets/icon.png');
+}
+
 const defaultSettings: AppSettings = {
   defaultTrimStartSeconds: 2,
   defaultTrimEndSeconds: 2,
@@ -75,6 +79,7 @@ function createWindow() {
     minWidth: 980,
     minHeight: 680,
     title: 'Cutaway',
+    icon: getAppIconPath(),
     backgroundColor: '#0f172a',
     webPreferences: {
       preload: path.join(__dirname, '../preload/preload.js'),
@@ -105,6 +110,10 @@ protocol.registerSchemesAsPrivileged([
 ]);
 
 app.whenReady().then(() => {
+  if (process.platform === 'darwin') {
+    app.dock.setIcon(getAppIconPath());
+  }
+
   getDatabase();
   protocol.handle('video-file', serveVideoFile);
 

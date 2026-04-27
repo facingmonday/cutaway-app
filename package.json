@@ -21,6 +21,7 @@
       "packagerConfig": {
         "name": "Cutaway",
         "executableName": "cutaway-app",
+        "icon": "src/assets/icon",
         "asar": true
       },
       "makers": [
