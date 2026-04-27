@@ -1,0 +1,56 @@
+{
+  "name": "cutaway-app",
+  "version": "1.0.0",
+  "description": "Local desktop app for quickly trimming batches of videos.",
+  "main": "dist-electron/main/main.js",
+  "scripts": {
+    "dev": "npm run rebuild:native && npm run build:electron && concurrently -k \"vite --host 127.0.0.1\" \"tsc -p tsconfig.electron.json --watch\" \"wait-on http://127.0.0.1:5173 dist-electron/main/main.js && nodemon --watch dist-electron --ext js,json --exec \\\"electron .\\\"\"",
+    "build": "npm run typecheck && npm run build:electron && vite build",
+    "build:electron": "tsc -p tsconfig.electron.json",
+    "rebuild:native": "electron-rebuild -f -w better-sqlite3",
+    "typecheck": "tsc --noEmit",
+    "package": "npm run build && electron-forge package",
+    "make": "npm run build && electron-forge make"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "MIT",
+  "type": "commonjs",
+  "config": {
+    "forge": {
+      "packagerConfig": {
+        "name": "Cutaway",
+        "executableName": "cutaway-app",
+        "asar": true
+      },
+      "makers": [
+        {
+          "name": "@electron-forge/maker-dmg"
+        }
+      ]
+    }
+  },
+  "dependencies": {
+    "better-sqlite3": "^12.9.0",
+    "ffmpeg-static": "^5.3.0",
+    "ffprobe-static": "^3.1.0"
+  },
+  "devDependencies": {
+    "@electron-forge/cli": "^7.11.1",
+    "@electron-forge/maker-dmg": "^7.11.1",
+    "@electron/rebuild": "^4.0.4",
+    "@types/better-sqlite3": "^7.6.13",
+    "@types/ffprobe-static": "^2.0.3",
+    "@types/react": "^19.2.14",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^6.0.1",
+    "concurrently": "^9.2.1",
+    "electron": "^41.3.0",
+    "nodemon": "^3.1.14",
+    "react": "^19.2.5",
+    "react-dom": "^19.2.5",
+    "typescript": "^6.0.3",
+    "vite": "^8.0.10",
+    "wait-on": "^9.0.5"
+  }
+}
